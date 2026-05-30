@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이경진 - 디지털 명함</title>
+  <style>
+    :root[data-theme="light"] {
+      --bg: linear-gradient(145deg, #ffffff 0%, #dbeeff 100%);
+      --card-bg: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: #e0e0e5;
+      --shadow: 0 2px 8px rgba(0,100,200,0.07), 0 8px 28px rgba(0,100,200,0.10), 0 28px 48px rgba(0,0,0,0.06);
+      --avatar-bg: #d1e8ff;
+      --avatar-icon: #0071e3;
+      --btn-bg: #f0f0f5;
+      --btn-hover: #e0e0ea;
+      --toggle-bg: #d1d1d6;
+      --toggle-knob: #ffffff;
+      --tag-bg: #eaf2ff;
+      --tag-text: #0071e3;
+    }
+    :root[data-theme="dark"] {
+      --bg: linear-gradient(145deg, #0d1b2e 0%, #000000 100%);
+      --card-bg: #1c1c1e;
+      --text-primary: #f5f5f7;
+      --text-secondary: #98989f;
+      --accent: #3a9cf7;
+      --accent-hover: #5aabfa;
+      --border: #2c2c2e;
+      --shadow: 0 2px 8px rgba(0,0,0,0.35), 0 8px 28px rgba(0,0,0,0.45), 0 28px 48px rgba(0,0,0,0.55);
+      --avatar-bg: #1a3050;
+      --avatar-icon: #3a9cf7;
+      --btn-bg: #2c2c2e;
+      --btn-hover: #3a3a3c;
+      --toggle-bg: #3a3a3c;
+      --toggle-knob: #f5f5f7;
+      --tag-bg: #1a2a3a;
+      --tag-text: #3a9cf7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 36px 36px;
+      position: relative;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    /* Theme toggle */
+    .toggle-wrap {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toggle-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: var(--toggle-bg);
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+      border: none;
+      outline: none;
+      flex-shrink: 0;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--toggle-knob);
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s, background 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] .toggle::after { transform: translateX(20px); }
+    [data-theme="dark"] .toggle { background: var(--accent); }
+
+    /* Avatar */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+      margin-top: 8px;
+    }
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .avatar svg {
+      width: 54px;
+      height: 54px;
+      fill: var(--avatar-icon);
+      transition: fill 0.3s;
+    }
+
+    /* Name & info */
+    .name {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .title-row {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    .company {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .bio {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Tag chips */
+    .tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 20px;
+      transition: border-color 0.3s;
+    }
+
+    /* Contact items */
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-item:hover {
+      background: var(--btn-hover);
+      color: var(--accent);
+    }
+    .contact-item svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+      transition: fill 0.2s;
+    }
+    .contact-item span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* SNS buttons */
+    .sns-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sns-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      transition: background 0.22s, color 0.22s, border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+      cursor: pointer;
+    }
+    .sns-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px rgba(0,113,227,0.28);
+    }
+    .sns-btn:hover svg { fill: #fff; }
+    .sns-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--text-primary);
+      flex-shrink: 0;
+      transition: fill 0.22s;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 32px 22px 28px; }
+      .name { font-size: 22px; }
+      .sns-row { gap: 10px; }
+      .sns-btn { padding: 9px 14px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- Dark/Light toggle -->
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggle-label">라이트</span>
+      <button class="toggle" id="themeToggle" aria-label="테마 전환" title="다크/라이트 모드 전환"></button>
+    </div>
+
+    <!-- Avatar -->
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <!-- 기본 사람 아이콘 -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Name & title -->
+    <div class="name">이경진</div>
+    <div class="title-row">
+      <span class="company">무역회사</span>
+      <span class="title"> · 매니저</span>
+    </div>
+    <div class="bio">17년차 무역인</div>
+
+    <!-- Tags -->
+    <div class="tags">
+      <span class="tag">🌏 무역</span>
+      <span class="tag">📦 매니저</span>
+      <span class="tag">📍 서울</span>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Contact info -->
+    <div class="contacts">
+      <a class="contact-item" href="mailto:andstar@">
+        <!-- Email icon -->
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span>andstar@</span>
+      </a>
+      <a class="contact-item" href="#" onclick="return false;">
+        <!-- Location icon -->
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>서울, 대한민국</span>
+      </a>
+    </div>
+
+    <!-- SNS buttons -->
+    <div class="sns-row">
+      <a class="sns-btn" href="https://github.com/andstarlit-spec" target="_blank" rel="noopener">
+        <!-- GitHub icon -->
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58 0-.28-.01-1.03-.02-2.03-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.21.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a class="sns-btn" href="mailto:andstar@">
+        <!-- Email icon (small) -->
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        이메일
+      </a>
+    </div>
+
+    <div class="footer">이경진 &copy; 2026 · 서울, 대한민국</div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('toggle-label');
+    const html = document.documentElement;
+
+    const saved = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', saved);
+    label.textContent = saved === 'dark' ? '다크' : '라이트';
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      label.textContent = next === 'dark' ? '다크' : '라이트';
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
